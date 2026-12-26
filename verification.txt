@@ -1,0 +1,135 @@
+Section 3. Expected arrival
+  [PASS] due at Cassini at 22:32:21.23 UTC from the onset at Geotail and the SPICE trajectory
+  [PASS] due at 22:32:21.21 UTC from the onset at RHESSI and the Horizons trajectory, 0.02 s earlier; the
+         change of trajectory alone makes 0.1 ms
+  [PASS] 3714.57 s or 62 minutes after the front passed the centre of the Earth at 21:30:26.66 UTC
+  [PASS] Cassini was 1214 million km (8.1 au) from the Earth, 156.5 degrees from the source
+  [PASS] seen from Cassini the source was 124 degrees from Saturn, 58 of its radii away, and 21.5 degrees from
+         the Sun
+  [PASS] the file times of MIMI are 0.046 s early against the final clock file; with the same shift all 41
+         cycles of CAPS begin on whole clock counts
+
+Section 4. The flash in MIMI
+    LEMMS: counts in the record before, in the record of the arrival, in the next; usual count; z
+      lemms_G1             100   3456     60       76    190
+      lemms_D2              90   2560     76       82    139
+      lemms_D3             180   5120    116      140    210
+      lemms_D41             68   2240     70       66    183
+      lemms_E2              55   1952     49       50    117
+      lemms_ES              24   2688     42       32    358
+      lemms_E2_F2S          31   2240     48       39    297
+      lemms_FS              21   2240     28       30    298
+  [PASS] LEMMS: these counts and z are those of Table 1
+  [PASS] LEMMS: score 190, all 8 counters at 31 to 84 times their usual count; score 0.2 in the record before
+         and -0.3 after
+  [PASS] LEMMS: highest score of the 22,693 other records of the day 2.5, of 417,391 records on 20 other days
+         3.2
+    CHEMS: counts in the record before, in the record of the arrival, in the next; usual count; z
+      chems_Start_1         76   3264    106       78    358
+      chems_Start_2        176   6400    188      180    464
+      chems_Start_3        132   4224    128      136    345
+      chems_Stop_1         140   6528    152      132    539
+      chems_Stop_2         132   5120    132      132    421
+      chems_Stop_3         160   6144    148      168    461
+      chems_Energy_1        84   3520     80       88    366
+      chems_Energy_2        86   3200     96       94    320
+      chems_Energy_3        84   3200     96      100    310
+  [PASS] CHEMS: these counts and z are those of Table 1
+  [PASS] CHEMS: score 366, all 9 counters at 31 to 49 times their usual count; score -0.3 in the record before
+         and 0.0 after
+  [PASS] CHEMS: highest score of the 22,693 other records of the day 2.0, of 408,670 records on 20 other days
+         2.4
+    INCA: counts in the record before, in the record of the arrival, in the next; usual count; z
+      inca_Start_Fast    22528  45056   2176     2176    394
+      inca_Start_Pulse    4992  61440   5248     5120    220
+      inca_Stop_Fast      1312  73728   1248     1280   1132
+      inca_Stop_Pulse     2944  75776   2880     2816    518
+      inca_Coincidence    2368  35840   2368     2368    283
+  [PASS] INCA: these counts and z are those of Table 1
+  [PASS] INCA: score 283, all 5 counters at 12 to 58 times their usual count; score 0.0 in the record before
+         and 0.0 after
+  [PASS] INCA: highest score of the 22,693 other records of the day 3.5, of 407,250 records on 20 other days
+         3.7
+  [PASS] the record of the arrival, 3.75 s long, runs from 22:32:19.40 to 22:32:23.15 UTC in all three sensors
+  [PASS] 1,301,393 records scored in 21 days, 440,085 of them of LEMMS; 1 of these reaches the limit of 10
+  [PASS] the test at 9861 random times on the other days: highest score 2.5
+  [PASS] not scored: 867 records of LEMMS, 9613 of CHEMS and 11,031 of INCA (first after a gap or of a day,
+         fewer than 200 equal records, usual counts below 1); if all of them were scored, these would reach
+         the limit: LEMMS at 2004-12-21T08:42:57 UTC with 10.8 and INCA at 2004-12-25T01:59:58 UTC with 274.2
+  [PASS] counter G1 for X-rays: 3456 in the flash, usually 76, second highest of the day 376
+  [PASS] 33 of 57 counters of LEMMS rose by 5 times their scatter or more
+  [PASS] of 17 counters for ions in the telescope of D3 14 stayed at zero; P1 10 (usually 1), P7 2 (usually
+         2), P9 5 (usually 2)
+  [PASS] Start_Fast of INCA, high in the record before the flash, has a regular pulse: 15 times from 22:00 to
+         23:00 UTC, every 240 s
+  [PASS] 6706 such pulses in 21 days, one in 64 records of 3.75 s; highest scores of LEMMS, CHEMS and INCA in
+         the 6704 other records that follow one 1.9, 1.6 and 2.5
+  [PASS] forerunner, 143.2 s before the flash: scores at most 0.1, z of a single counter at most 1.6; tail:
+         the mean counts of the 22 counters from 8 to 308 s after the flash are 0.969 to 1.021 times those
+         around
+
+Section 5. Light curve and clocks
+  [PASS] beam sensor, quiet blocks with the smallest reading 1: 9,534,112 readings of 1, 122,400 of 2, 841 of
+         3, 7 of 4; a Poisson law for the reading minus one, with a mean of 0.013 counts, gives 122,458, 786
+         and 3
+  [PASS] quiet blocks with the smallest reading 2: 222 of 2,349,315 readings are a 3, 94 in a million, against
+         87 in the other blocks, where a single count has 12,674; so a 3 is 2 counts and a 2 is 0 or 1 count
+  [PASS] 24 blocks with 16 sweeps added, smallest reading 16: 0 or 1 count in 767,990 readings (768,601 by the
+         same law), 2 in 13,942 (13,463), 3 in 1033 (922), but 1 alone in 249,214 (131,026)
+  [PASS] 16 consecutive steps are raised in all three detectors; the first begins 1.02 s after the expected
+         arrival by its time stamp, at 22:32:22.24 UTC, against a limit of 0.15 s
+    counts per step of 7.8 ms in the three detectors, from the step before the first raised one:
+      2 58 60 47 80 86 89 72 57 47 39 60 38 42 42 26 31 12 20 18 16 8 7 12 5 13 3 0 0 6 2 0
+  [PASS] 996 counts in 0.5 s, nine tenths of them within 141 ms; at most 32 counts per detector and step, 4 in
+         1000 lost to dead time
+  [PASS] 2 counts in the step before, in one detector, 58 in the first raised step; maximum of 89 between 39
+         and 47 ms after the start of the first raised step
+  [PASS] 0.53 to 0.67 of the maximum in the first three raised steps
+  [PASS] decay time 61.5 ms (58.0 to 65.0) between 47 and 234 ms; chi-square 39 for 22 degrees of freedom
+  [PASS] other ranges, which begin at 39 to 62 ms and end at 172 to 500 ms: decay times of 55 to 64 ms
+  [PASS] if the count were the reading minus two, the decay time would be 53 ms (50 to 56)
+  [PASS] from 164 or 172 ms to 375 ms the decay time is 37 ms (30 to 45) or 30 ms (24 to 37); at Geotail it
+         was 66 ms in this part
+  [PASS] between 234 and 500 ms the exponential would leave 5.6 readings with 2 counts or more; there are 0
+         (chance 0.002)
+  [PASS] the 36,592 other steps of the same 288 s: none raised, 9 with visible counts, at most 6; at the
+         voltages of the flash in 40 neighbouring sweeps (960 steps) at most 2
+  [PASS] evenings of 25 and 28 December: none of 595,680 steps in the same mode raised, and never two in a row
+         among 2,843,448 steps in all modes
+  [PASS] at most 19 counts in four steps within 5 minutes after 34 changes of mode and 28 at any time; 327 in
+         the flash, 177 s after a change
+  [PASS] the time-of-flight product of CAPS starts its cycles 1 s earlier in 40 of 41 cases and 2 s earlier in
+         1; on such a clock the flash starts at +0.02 s
+  [PASS] none of these cycles of 256 s covers the flash: the last one before it began 370 s earlier, the next
+         one 1486 s later
+    LEMMS counters A0, A1, C1, C5, E4, P2 in steps of 0.47 s:
+      before:          2 0 1 0 1 0 together 4
+      with the flash:  46 47 132 392 84 0 together 701
+      after:           5 4 16 18 1 0 together 44
+  [PASS] together these are the counts of Table 2
+  [PASS] 696 extra counts from 22:32:20.81 to 22:32:21.28 UTC and 39 in the next step: the flash starts at
+         22:32:21.1 UTC, -0.1 s from the expected arrival, within the limit of 0.6 s
+    counts of the mass spectrometer in its two detectors: 0 28 40 27 18 13 1 and 0 10 29 5 7 2 0
+  [PASS] mass spectrometer: 179 counts in the five steps of the flash, 0 in the step before and 1 in the next
+  [PASS] 4 consecutive steps with at least 6 and 5 counts, none among 56,440 steps in eight other hours, where
+         the highest counts are 5 and 4
+  [PASS] stamped 14.7 s after the expected arrival, that is 6 scans of 2.314 s and 0.81 to 0.86 s, more than
+         the limit of 0.6 s
+  [PASS] the dust detector lists 1 event on 26 December, 0 on the 27th and 35 on the 28th; it was listening
+         until 22:37:10 UTC
+
+Section 6. Other explanations
+  [PASS] the buried detector D3 has a share of 0.91 in the extra counts of the flash; in 5230 particle bursts
+         the median share is 0.02 and the highest 0.70
+  [PASS] the share of 0.70 belongs to the record at 2004-12-21T08:42:57 UTC, the first after a gap; the next
+         highest is 0.54; the usual counts of the day, 37 and 140, give 0.79
+  [PASS] record length and platform state of MIMI unchanged from 68 h before to 68 min after the flash
+  [PASS] attitude of the spacecraft constant within 0.01 degrees from 19:59 to 22:59 UTC
+  [PASS] highest score of LEMMS around the release of the Huygens probe 1.3 (25 December, 01:55 to 02:05 UTC)
+         and around the engine burn 2.7 (28 December, 00:20 to 01:10 UTC)
+  [PASS] INCA, with its plates off, in the record of the release of the probe: 6656, 1, 4224, 496, 2752
+         counts, usually 136, 0, 0, 0, 0; no counter of LEMMS has a z above 1.5 in this record
+  [PASS] light of the Sun reaching Cassini with the flash passed the Earth at 21:25:15 UTC; GOES-12 then
+         measured 2.6 x 10^-7 W/m^2, and at most 4.5 x 10^-7 W/m^2 within 10 minutes
+
+55 of 55 checks passed

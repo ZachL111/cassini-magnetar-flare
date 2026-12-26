@@ -1,0 +1,521 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded below.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+            headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+    pdfauthor={Zachary J. Lewis},
+    pdftitle={The 27 December 2004 giant flare of SGR 1806-20 in Cassini data},
+    pdfsubject={Magnetars and gamma-ray bursts},
+    pdfkeywords={magnetar, giant flare, SGR 1806-20, Cassini, MIMI, CAPS, INMS, gamma-ray burst}]{hyperref}
+\urlstyle{same}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2.0em}
+\clubpenalty=10000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\raggedbottom
+\setlength{\belowcaptionskip}{5pt}
+\setlength{\tabcolsep}{5pt}
+
+\theoremstyle{definition}
+\newtheorem{result}{Result}[section]
+\newcommand{\degr}{^\circ}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\makeatletter
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\small\color{ink}\hfil
+    \textsc{The 2004 giant flare of SGR 1806$-$20 in Cassini data}\hfil\llap{\thepage}}%
+ \def\@evenhead{\normalfont\small\color{ink}\rlap{\thepage}\hfil
+    \textsc{Zachary J. Lewis}\hfil}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+  {\color{ink}\LARGE\bfseries The 27 December 2004 Giant Flare\\[3pt]
+      of SGR 1806$-$20 in Cassini Data\par}
+  \vspace{1em}
+  {\large Zachary J. Lewis\par}
+  \vspace{.3em}
+  {\small Independent researcher\quad
+     \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+  \vspace{.65em}
+  {\small December 2026\par}
+\end{center}
+
+\begin{abstract}
+On 27 December 2004 the magnetar SGR~1806$-$20 emitted a giant flare whose flash saturated
+almost all gamma-ray detectors. A news note of February 2005 named Cassini, then in orbit
+around Saturn, among the spacecraft that recorded it, without details. We identify the flash
+in the public archive of the mission. It was due at Cassini at 22:32:21.23~UTC, 62~minutes
+after it passed the Earth. In the one 3.75~s record of the Magnetospheric Imaging Instrument
+that contains this moment, all 22 counters tested rise, by factors of 12 to 84. None of
+417,391 scored records of its particle telescopes on 20 other days comes close. The ion beam
+sensor of the plasma spectrometer, admitted after one rule was dropped, resolves the flash
+in steps of 7.8~ms. Its counts decay with a time constant of $61.5\pm3.5$~ms, close to
+published values, but end sooner than at the satellite Geotail. By its time stamps the flash
+came 1.02~s after the expected arrival, by those of a mass spectrometer 14.7~s after it,
+which we can explain only in part. Energetic particles, changes of instrument mode,
+telemetry errors and a solar flare do not account for the signals.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Magnetars are neutron stars whose outbursts are thought to be powered by a very strong
+magnetic field. On 27 December 2004 one of them, SGR~1806$-$20, emitted a giant flare, the
+brightest transient from outside the solar system recorded until then
+\cite{hurley2005,palmer2005}. Its initial flash of gamma rays, about 0.2~s long, saturated
+almost all gamma-ray detectors \cite{terasawa2005}. Its course is known from particle
+instruments near the Earth that respond only weakly to gamma rays, on RHESSI, Wind, five
+geosynchronous satellites, Geotail, Cluster and Double Star
+\cite{boggs2007,hurley2005,palmer2005,schwartz2005,terasawa2005}.
+
+Cassini, then in orbit around Saturn, carried no detector for gamma-ray bursts, but photons
+of a few hundred keV pass through the walls of particle instruments and release electrons in
+the detectors, which are counted like particles. We searched the public data of these
+instruments.
+
+\begin{result}\label{res:main}
+Three sensors of the Magnetospheric Imaging Instrument (MIMI) rise together in the one
+3.75~s record that contains the expected arrival. The ion beam sensor of the Cassini Plasma
+Spectrometer (CAPS) and the Ion and Neutral Mass Spectrometer (INMS) recorded the flash in
+finer steps but stamped it 1.02 and 14.7~s late, which we can explain only in part.
+\end{result}
+
+\paragraph{Earlier work.} A news note in Sky \& Telescope of 18 February 2005 names Cassini
+among the interplanetary probes that picked up the burst \cite{naeye2005}, and a press
+release of the same day speaks of at least 15 spacecraft between the Earth and Saturn
+\cite{sanders2005}. Neither names a sensor or a time, and we found no publication that does
+so or shows the data. We give the sensors, the times and the counts. Particle detectors of
+the Mars orbiter MAVEN recorded the gamma-ray burst GRB~221009A in a similar way
+\cite{alnussirat2024}.
+
+\section{Data}\label{sec:data}
+
+The spacecraft data are raw counts from NASA's Planetary Data System. MIMI
+\cite{krimigis2004,mimi} has three sensors. LEMMS consists of two particle telescopes that
+look in opposite directions, each a stack of silicon detectors. CHEMS is an ion spectrometer
+with silicon detectors and microchannel plates, which multiply the few electrons released by
+an ion. INCA is an ion camera with such plates. At the time of the flare all three summed
+their counts over the same records of 3.75~s. We used the 21 days from 17 December 2004 to 6
+January 2005, for which the archive holds 20.3 days of records.
+
+The beam sensor of CAPS \cite{caps,young2004} has three electron multipliers behind curved
+plates, whose voltage changes every 7.8~ms. The two other sensors of CAPS were switched off
+\cite{caps}. INMS \cite{inms,waite2004} counts with two electron multipliers in steps of
+34~ms. Its filaments, which ionise the gas, were off and its counts near zero. The dust
+detector CDA \cite{cda} lists single impacts.
+
+The times of MIMI and CAPS were computed with an early version of the spacecraft clock file.
+We add 0.046~s, the difference from the final version \cite{naif}. MIMI reads the clock only
+in whole counts of 1~s, so that its times are known to about $\pm0.5$~s \cite{mimi}.
+
+For LEMMS, which alone was to decide, the moment and the rules were fixed before the file of
+27 December was opened, the rules with the data of the 20 other days. The rules for CHEMS,
+INCA and CAPS were also fixed then, with one later change (Section~\ref{sec:curve}), and
+those for INMS and CDA after MIMI and CAPS had shown the flash. None was published
+beforehand.
+
+\section{Expected arrival}\label{sec:arrival}
+
+A plane wave front from a source in the direction of the unit vector $\mathbf{n}$ that
+passes the place $\mathbf{r}_1$ at the time $t_1$ reaches Cassini, at the place
+$\mathbf{r}_{\rm C}$, at the time
+\begin{equation}\label{eq:arrival}
+  t_{\rm C}=t_1+\frac{\left[\mathbf{r}_1(t_1)-\mathbf{r}_{\rm C}(t_{\rm C})\right]\cdot\mathbf{n}}{c}
+  =22{:}32{:}21.23\pm0.02\ \mathrm{UTC}.
+\end{equation}
+For $t_1$ and $\mathbf{r}_1$ we take the onset at Geotail, 21:30:26.35~UTC, and the position
+of that satellite \cite{terasawa2005}. The positions of the Earth and of Cassini come from
+the trajectory file of the mission \cite{naif}, that of the source from the McGill catalogue
+\cite{olausen2014}. A second calculation starts from the onset at RHESSI, 21:30:26.64~UTC
+\cite{boggs2007}, taken as that at the centre of the Earth, and uses the Horizons system
+\cite{horizons}. It gives 22:32:21.21~UTC, and we adopt the difference as the uncertainty.
+
+The front had passed the centre of the Earth at 21:30:26.66~UTC, 3714.57~s earlier. Cassini
+was 1214~million~km (8.1~au) from the Earth. Seen from Cassini, the source stood $124\degr$
+from Saturn, which was 58 of its radii away, and $21.5\degr$ from the Sun, so that neither
+was in the way.
+
+\section{The flash in MIMI}\label{sec:mimi}
+
+The test uses the eight counters of LEMMS, nine of CHEMS and five of INCA listed in
+Table~\ref{tab:counts}. Only records of the same day, length and state of the turntable of
+LEMMS are compared. For each counter we take the median $m$ of up to 480 records on each
+side, without the two nearest, as the usual count, and express the count $N$ of a record by
+\begin{equation}\label{eq:score}
+  z=\frac{N-m}{\max\left(1.48\,s,\ \sqrt{m},\ 0.05\,m,\ 1\right)},
+\end{equation}
+where $s$ is the median of $|N-m|$ in the same records, $\sqrt{m}$ the counting noise and
+$0.05\,m$ an allowance for the rounding of large counts in the archive. The score $S$ of a
+record is the fifth largest $z$ for LEMMS and CHEMS and the fourth largest for INCA, so more
+than half of the counters must rise. The first record of a day or after a gap, groups of
+fewer than 200 records and usual counts below 1 are not scored. We required $S\geq10$ in a
+record overlapping the interval from 0.6~s before to 0.85~s after the expected arrival, and
+a lower score in all others that day.
+
+\begin{table}[t]
+\centering
+\caption{Counts of MIMI in the record of the expected arrival, 22:32:19.40 to
+22:32:23.15~UTC, and in the records before and after it, with the deviation $z$ of
+equation~(\ref{eq:score}).}
+\label{tab:counts}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{\hspace{10pt}}lrrrr@{\hspace{10pt}}lrrrr@{}}
+\toprule
+\multicolumn{5}{@{}l@{\hspace{10pt}}}{LEMMS, $S=190$} & \multicolumn{5}{@{}l@{\hspace{10pt}}}{CHEMS, $S=366$} & \multicolumn{5}{@{}l@{}}{INCA, $S=283$}\\
+Counter & before & flash & after & $z$ & Counter & before & flash & after & $z$ & Counter & before & flash & after & $z$\\
+\midrule
+G1       & 100 & 3456 &  60 & 190 & Start\_1  &  76 & 3264 & 106 & 358 & Start\_Fast  & 22528 & 45056 & 2176 &  394\\
+D2       &  90 & 2560 &  76 & 139 & Start\_2  & 176 & 6400 & 188 & 464 & Start\_Pulse &  4992 & 61440 & 5248 &  220\\
+D3       & 180 & 5120 & 116 & 210 & Start\_3  & 132 & 4224 & 128 & 345 & Stop\_Fast   &  1312 & 73728 & 1248 & 1132\\
+D41      &  68 & 2240 &  70 & 183 & Stop\_1   & 140 & 6528 & 152 & 539 & Stop\_Pulse  &  2944 & 75776 & 2880 &  518\\
+E2       &  55 & 1952 &  49 & 117 & Stop\_2   & 132 & 5120 & 132 & 421 & Coincidence  &  2368 & 35840 & 2368 &  283\\
+ES       &  24 & 2688 &  42 & 358 & Stop\_3   & 160 & 6144 & 148 & 461\\
+E2\_F2S  &  31 & 2240 &  48 & 297 & Energy\_1 &  84 & 3520 &  80 & 366\\
+FS       &  21 & 2240 &  28 & 298 & Energy\_2 &  86 & 3200 &  96 & 320\\
+         &     &      &     &     & Energy\_3 &  84 & 3200 &  96 & 310\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the only record that overlaps this interval all 22 counters are high
+(Table~\ref{tab:counts}), by factors of 31 to 84 in LEMMS, 31 to 49 in CHEMS and 12 to 58 in
+INCA, and the scores are 190, 366 and 283. The scores before and after lie between $-0.3$
+and 0.2. The other 22,693 scored records of the day reach at most 2.5, 2.0 and 3.5
+(Figure~\ref{fig:flash}a). On the 20 other days the highest are 3.2 among 417,391 records of
+LEMMS, 2.4 among 408,670 of CHEMS and 3.7 among 407,250 of INCA. Two of the records that are
+not scored would reach the limit. The first record after a gap on 21 December, probably with
+counts from before the gap, would have 10.8 in LEMMS and led to this rule. That of the
+release of the Huygens probe would have 274 in INCA (Section~\ref{sec:other}).
+
+One counter of INCA is also high in the record before the flash (Figure~\ref{fig:flash}b).
+This is a regular pulse, which comes every 240~s. The flash follows one directly by chance
+in 1 case of 64, and in the 6704 other records that follow one the scores are at most 2.5.
+The counts are not corrected for dead time, the short interval after each count when a
+detector does not respond.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/flash.pdf}
+\caption{(a) Score of 22,694 records of LEMMS on 27 December 2004. (b) The 22 tested counters
+of MIMI, divided by their usual counts. The line marks the expected arrival, and the high
+value before it is a regular pulse of INCA. (c) Counts of the beam sensor with their errors
+and the exponential fitted between 47 and 234~ms.}
+\label{fig:flash}
+\end{figure}
+
+\section{Light curve and clocks}\label{sec:curve}
+
+The files of the beam sensor do not say how values relate to counts, and the user guide says
+only that they are quantised and truncated \cite{capsguide}. We infer from quiet blocks of
+three evenings that the count is the value minus one. In blocks with the smallest value 1,
+the values 1, 2 and 3 then follow a Poisson law with a mean of 0.013 counts. In others,
+among them that of the flash, the smallest value is 2, but a 3 is as rare, 94 against 87 in
+a million, so it also stands for 2 counts and a 2 for 0 or 1. The fit below allows for this.
+With the value minus two its decay time would be 53~ms.
+
+We call a step raised if the values of all three detectors are at least 3 above the usual
+one. In the flash 16 consecutive steps are raised. The half second from the first of them
+holds at least 996 counts, nine tenths of them within 141~ms. Of the 36,592 steps of the
+same block of 288~s that are more than 0.5~s away, none is raised and only 9 show any count.
+At the highest count of 32 per detector and step a dead time of $0.86~\mu$s \cite{capsguide}
+hides only 4 counts in 1000. The detectors are not fully independent, since each also
+responds to some of the particles that hit the others \cite{capsguide}.
+
+One of our rules was dropped for this sensor after the result of LEMMS was known. It
+excluded the first 64~s after a change of the telemetry mode, when the ion sensor of CAPS
+can give false counts. The flash came 177~s after such a change, but the files give times
+only for whole blocks and our program left out its block, which made this sensor untestable
+by the rules as first written. We dropped the rule before looking at its counts of that
+evening. In the five minutes after 34 changes on the evenings of 25 and 28 December it has
+at most 19 counts in four consecutive steps, against 327 in the flash, and of the 2,843,448
+steps of these evenings no two consecutive ones are raised. Three files of other hours, read
+afterwards, are less quiet. Up to three consecutive steps are raised there, against 16 in
+the flash, and the largest sum is 1021 counts in four steps, at the end of an engine burn
+(Section~\ref{sec:other}).
+
+Figure~\ref{fig:flash}c shows the light curve. The first raised step has 58 counts, and the
+maximum of 89 comes 39 to 47~ms after its start. The step before has 2 counts, which is so
+rare elsewhere that the flash probably began in it. Between 47 and 234~ms the counts decay
+with a time constant of $61.5\pm3.5$~ms (maximum likelihood). Fits that begin at 39 to 62~ms
+give 55 to 64~ms, later ones mostly less. The decline is not smooth, and the exponential is
+only an average description (chi-square 39 for 22 degrees of freedom).
+
+The published light curves are similar. Their decay times are about 65~ms \cite{hurley2005}
+and, for Geotail with steps of 5.48~ms, about 66~ms between 176 and 380~ms and 57~ms after
+470~ms \cite{terasawa2005}. Geotail also found the maximum about 50~ms after the onset and
+an uneven decline. The first three raised steps of Cassini, with 0.53 to 0.67 of the
+maximum, cover a gap in Geotail's record, as Double Star had done in steps of 4~ms
+\cite{schwartz2005}. But where Geotail has 66~ms, Cassini's counts fall faster, with a time
+constant of 37~ms from 164 to 375~ms. This rests on the end: after 234~ms none is seen,
+although the exponential would leave about six values above 2. It would leave none in 2 of
+1000 cases.
+
+\begin{table}[t]
+\centering
+\caption{Counts of the sensors with finer time steps, all detectors together, in the steps
+before, in and after the flash, and its start after the expected arrival, with our limit.}
+\label{tab:clocks}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Sensor & Time step & Before & Flash & After & Start (s) & Limit (s)\\
+\midrule
+LEMMS, six counters          & 0.47 s & 4 & 701 & 44 & $-0.1\pm0.5$ & 0.6\\
+Beam sensor, three detectors & 7.8 ms & 2 & 996 &  0 & $+1.02$      & 0.15\\
+INMS, two detectors          & 34 ms  & 0 & 179 &  1 & $+14.7$      & 0.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Six counters of LEMMS were also stored in steps of 0.47~s. The step from 22:32:20.81 to
+22:32:21.28~UTC has 696 counts more than usual and the next one 39. With the light curve of
+the beam sensor this puts the start at 22:32:$21.1\pm0.5$~UTC, in agreement with
+equation~(\ref{eq:arrival}).
+
+In the beam sensor the flash is stamped 22:32:22.24~UTC, 1.02~s after the expected arrival
+and far outside our limit (Table~\ref{tab:clocks}). CAPS stamps its cycles in whole counts
+of the spacecraft clock, which last 1~s, so an error of one count would leave 0.02~s. The
+time-of-flight product of the ion sensor is usually stamped 1~s earlier than the others
+\cite{capsguide}. This holds for 40 of 41 cycles of that evening, but none covers the flash,
+and the guide leaves open which is right.
+
+In INMS the flash fills five steps, with up to 40 and 29 counts in the two detectors. The
+56,440 steps of eight other hours have at most 5 and 4. The flash is stamped 14.7~s after
+the expected arrival. Each number is the sum of 15 successive scans, and the archive calls
+the time beside it the time of measurement \cite{inms}. We suppose that this is the time at
+which the telemetry packet was formed, after the last of the 15 scans. The place within the
+scan is kept, so that the time is known up to a multiple of the scan of 2.314~s. After six
+scans 0.81 to 0.86~s remain unexplained, depending on the version of the clock file, which
+the archive does not state. INMS has thus missed its limit of 0.6~s, and we count it only as
+support.
+
+The dust detector, which was listening until 22:37:10~UTC, lists no event on 27 December. We
+do not know whether gamma rays can trigger it.
+
+\section{Other explanations}\label{sec:other}
+
+\paragraph{Energetic particles.} Ions and electrons enter LEMMS through its openings and are
+counted mainly by the front detectors, whereas the detector D3 is buried in the stack of one
+telescope. The share of D3 in the extra counts of D3 and the front detector of the other
+telescope together has a median of 0.02 and is at most 0.70 in the 5230 particle bursts of
+the 21 days. In the flash it is 0.91, slightly above the 0.6 to 0.9 that we expected for
+radiation through the walls. The counter G1, which responds to X-rays only \cite{mimi}, rose
+from 76 to 3456 counts. Of 17 counters for ions in the telescope of D3, 14 stayed at zero
+and only P1, which also responds to X-rays, rose clearly, from 1 to 10. The beam sensor
+responded at 16 successive voltages, although at these it has at most 2 counts in the 40
+neighbouring sweeps.
+
+\paragraph{Changes of mode and manoeuvres.} The record length and the turntable state of
+MIMI did not change from 68~h before the flash to 68~minutes after it. The spacecraft kept
+its attitude within $0.01\degr$ from 19:59 to 22:59~UTC, and the trajectory file shows no
+thrust within 30~minutes of the flash. The Huygens probe was released at 02:00~UTC on 25
+December \cite{esa2004}, and the main engine burned from 00:37 to 00:40~UTC on 28 December
+\cite{naif,nasa2004}. LEMMS scores at most 1.3 and 2.7 around these events. The release
+lifted four of the five counters of INCA, whose plates were then off, to between 496 and
+6656 counts, but no counter of LEMMS. At the end of the burn the beam sensor has two raised
+steps in a row with 1017 counts.
+
+\paragraph{Telemetry errors and the Sun.} The flash appears in three instruments with
+separate electronics, in 33 of 57 counters of LEMMS and in all tested ones of CHEMS, INCA,
+the beam sensor and INMS. Sunlight that reached Cassini with the flash had passed the Earth
+at 21:25:15~UTC. The solar X-ray flux at the satellite GOES-12, on the corrected scale
+\cite{goes12}, was then $2.6\times10^{-7}$~W/m$^2$ and at most $4.5\times10^{-7}$~W/m$^2$
+within ten minutes, that of a quiet Sun.
+
+\section{Limitations}\label{sec:limits}
+
+Only the clock of MIMI, which its three sensors share, agrees with the expected arrival. The
+beam sensor counts as evidence only after a rule was dropped. The instrument teams may know
+how CAPS and INMS formed their time stamps and how the beam sensor encodes its values. With
+the offset of CAPS known, the flash could be timed to about one step of 7.8~ms.
+
+We know of no calibration of these sensors for gamma rays, so the counts give no brightness
+or spectrum. MIMI shows neither the forerunner nor the pulsating tail of the flare, which
+were thousands and hundreds of times weaker \cite{hurley2005}, and the beam sensor hides
+single counts.
+
+A record of some other event that affected the whole spacecraft at 22:32:21~UTC would put
+the identification in doubt. We found no public log for this second. We could not search the
+full texts of the Astrophysics Data System nor read an article in Sky \& Telescope of May
+2005.
+
+\section{Data and verification}\label{sec:verification}
+
+The program \code{verify.py} recomputes the numbers in this paper from the files in
+\code{data/} and compares them with the printed values. It does not cover values quoted from
+the literature, the thrust in the trajectory file, the voltages and filaments mentioned in
+Section~\ref{sec:data}, or the table for the beam sensor on three evenings and the three
+further files, which were read in full. The expected output is in \code{verification.txt},
+and all files are at
+\href{https://github.com/ZachL111/cassini-magnetar-flare}{\mbox{github.com/ZachL111/cassini-magnetar-flare}}.
+
+\paragraph{Data and acknowledgements.} We thank the MIMI, CAPS, INMS and CDA teams and the
+archives of NASA and NOAA for the data. Sources, terms and details are in
+\code{data/README.md}.
+
+\section*{AI assistance and verification}
+
+This is an unrefereed preprint and has not undergone human peer review. Zachary J.\ Lewis is
+the sole author. The author credits Claude Opus 5.6 and Claude Fable 5.2 (Anthropic) as AI
+research assistants. AI tools helped find the flash in the archive, write the analysis code
+and prepare the manuscript. The checks in \code{verify.py} cover the arithmetic and the
+stated comparisons, not the correctness of the source data.
+
+{\small
+\begin{thebibliography}{99}
+
+\bibitem{alnussirat2024}
+S.~T. Alnussirat et al.,
+\emph{Observations of GRB 221009A by the MAVEN-SEP Instrument at Mars},
+Astrophys.\ J.\ \textbf{967} (2024), 107.
+\href{https://doi.org/10.3847/1538-4357/ad45fd}{doi:10.3847/1538-4357/ad45fd}.
+
+\bibitem{boggs2007}
+S.~E. Boggs et al.,
+\emph{The Giant Flare of 2004 December 27 from SGR 1806$-$20},
+Astrophys.\ J.\ \textbf{661} (2007), 458--467.
+\href{https://doi.org/10.1086/516732}{doi:10.1086/516732}.
+
+\bibitem{naif}
+D.~Conner, C.~Acton, L.~Elson, B.~Semenov, and A.~Bailey,
+\emph{Cassini SPICE Kernels V1.0},
+NASA Planetary Data System (2002).
+\href{https://doi.org/10.17189/1520114}{doi:10.17189/1520114}.
+
+\bibitem{esa2004}
+European Space Agency,
+\emph{Huygens begins its final journey into the unknown},
+press release 67-2004 of 25 December 2004.
+\href{https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Huygens_begins_its_final_journey_into_the_unknown}{esa.int/Science\_Exploration/Space\_Science/Cassini-Huygens}.
+
+\bibitem{inms}
+D.~A. Gell,
+\emph{Cassini S INMS Level 1A Extracted Data V1.0},
+NASA Planetary Data System (2018).
+\href{https://doi.org/10.17189/1519605}{doi:10.17189/1519605}.
+Columns after D.~Gell, G.~Fletcher, and S.~Joy,
+\emph{INMS Standard Data Products and Archive Volume Software Interface Specification}, version 1.1 (2005). \href{https://pds-ppi.igpp.ucla.edu/data/CO-S-INMS-3-L1A-U-V1.0/DOCUMENT/VOLSIS/VOLSIS.ASC}{pds-ppi.igpp.ucla.edu}.
+
+\bibitem{horizons}
+J.~D. Giorgini and JPL Solar System Dynamics Group,
+\emph{NASA/JPL Horizons On-Line Ephemeris System},
+\href{https://ssd.jpl.nasa.gov/horizons/}{ssd.jpl.nasa.gov/horizons}, data retrieved 24 December 2026.
+
+\bibitem{hurley2005}
+K.~Hurley et al.,
+\emph{An exceptionally bright flare from SGR 1806$-$20 and the origins of short-duration $\gamma$-ray bursts},
+Nature \textbf{434} (2005), 1098--1103.
+\href{https://doi.org/10.1038/nature03519}{doi:10.1038/nature03519}.
+
+\bibitem{nasa2004}
+Jet Propulsion Laboratory,
+\emph{Cassini Significant Events 12/21/04 -- 12/27/04},
+weekly report of 28 December 2004.
+\href{https://science.nasa.gov/missions/cassini/cassini-significant-events-122104-122704/}{science.nasa.gov/missions/cassini/cassini-significant-events-122104-122704}.
+
+\bibitem{cda}
+S.~Kempf and N.~Altobelli,
+\emph{The Cassini Orbiter Cosmic Dust Analyser (CDA) Instrument Bundle V1.0},
+NASA Planetary Data System (2026).
+\href{https://doi.org/10.26033/6esc-cn13}{doi:10.26033/6esc-cn13}.
+
+\bibitem{krimigis2004}
+S.~M. Krimigis et al.,
+\emph{Magnetosphere Imaging Instrument (MIMI) on the Cassini Mission to Saturn/Titan},
+Space Sci.\ Rev.\ \textbf{114} (2004), 233--329.
+\href{https://doi.org/10.1007/s11214-004-1410-8}{doi:10.1007/s11214-004-1410-8}.
+
+\bibitem{mimi}
+J.~Manweiler,
+\emph{Cassini MIMI LEMMS Raw Bundle} (2023), \emph{Cassini MIMI CHEMS Raw Bundle} and \emph{Cassini MIMI INCA Raw Bundle} (2024),
+NASA Planetary Data System.
+\href{https://doi.org/10.17189/zzh8-r924}{doi:10.17189/zzh8-r924},
+\href{https://doi.org/10.17189/zrj7-fs18}{doi:10.17189/zrj7-fs18},
+\href{https://doi.org/10.17189/ymbd-6t80}{doi:10.17189/ymbd-6t80}.
+
+\bibitem{naeye2005}
+R.~Naeye,
+\emph{The Brightest Blast},
+Sky \& Telescope, news note of 18 February 2005.
+\href{https://skyandtelescope.org/astronomy-news/the-brightest-blast/}{skyandtelescope.\allowbreak org/\allowbreak astronomy-news/\allowbreak the-brightest-blast}.
+
+\bibitem{goes12}
+NOAA National Centers for Environmental Information,
+\emph{GOES-12 X-ray Sensor, 3-second data of 27 December 2004}. \href{https://www.ncei.noaa.gov/products/goes-1-15/space-weather-instruments}{ncei.noaa.gov}. Scale after J.~Machol et al., \emph{GOES X-ray Sensor (XRS) Operational Data}, version 1.5 (2022). \href{https://archive.data.noaa.gov/satellite-spaceweather/GOES1-15/docs/goes_operational_data/GOES_XRS_readme.pdf}{archive.data.noaa.gov}.
+
+\bibitem{olausen2014}
+S.~A. Olausen and V.~M. Kaspi,
+\emph{The McGill Magnetar Catalog},
+Astrophys.\ J.\ Suppl.\ Ser.\ \textbf{212} (2014), 6.
+\href{https://doi.org/10.1088/0067-0049/212/1/6}{doi:10.1088/0067-0049/212/1/6}.
+
+\bibitem{palmer2005}
+D.~M. Palmer et al.,
+\emph{A giant $\gamma$-ray flare from the magnetar SGR 1806$-$20},
+Nature \textbf{434} (2005), 1107--1109.
+\href{https://doi.org/10.1038/nature03525}{doi:10.1038/nature03525}.
+
+\bibitem{sanders2005}
+R.~Sanders,
+\emph{RHESSI satellite captures giant gamma-ray flare},
+UC Berkeley press release, 18 February 2005.
+\href{https://newsarchive.berkeley.edu/news/media/releases/2005/02/18_magnetar.shtml}{newsarchive.berkeley.edu/\allowbreak news/\allowbreak media/\allowbreak releases/\allowbreak 2005/\allowbreak 02/\allowbreak 18\_magnetar.shtml}.
+
+\bibitem{schwartz2005}
+S.~J. Schwartz et al.,
+\emph{The Gamma-Ray Giant Flare from SGR 1806$-$20: Evidence of Crustal Cracking via Initial Timescales},
+Astrophys.\ J.\ \textbf{627} (2005), L129--L132.
+\href{https://doi.org/10.1086/432374}{doi:10.1086/432374}.
+
+\bibitem{terasawa2005}
+T.~Terasawa et al.,
+\emph{Repeated injections of energy in the first 600 ms of the giant flare of SGR 1806$-$20},
+Nature \textbf{434} (2005), 1110--1111.
+\href{https://doi.org/10.1038/nature03573}{doi:10.1038/nature03573}.
+
+\bibitem{waite2004}
+J.~H. Waite et al.,
+\emph{The Cassini Ion and Neutral Mass Spectrometer (INMS) Investigation},
+Space Sci.\ Rev.\ \textbf{114} (2004), 113--231.
+\href{https://doi.org/10.1007/s11214-004-1408-2}{doi:10.1007/s11214-004-1408-2}.
+
+\bibitem{caps}
+J.~H. Waite, J.~D. Furman, D.~T. Young, F.~A. Crary, and R.~J. Wilson,
+\emph{Cassini Orbiter Cassini Plasma Spectrometer (CAPS) Raw Data Bundle},
+NASA Planetary Data System (2023).
+\href{https://doi.org/10.17189/87f2-sr71}{doi:10.17189/87f2-sr71}.
+
+\bibitem{capsguide}
+R.~J. Wilson et al.,
+\emph{Cassini Plasma Spectrometer (CAPS) PDS User's Guide}, version 1.00,
+NASA Planetary Data System (2012), sections 7.7, 10.15.1 and 12.5.
+\href{https://doi.org/10.17189/1522472}{doi:10.17189/1522472}.
+
+\bibitem{young2004}
+D.~T. Young et al.,
+\emph{Cassini Plasma Spectrometer Investigation},
+Space Sci.\ Rev.\ \textbf{114} (2004), 1--112.
+\href{https://doi.org/10.1007/s11214-004-1406-4}{doi:10.1007/s11214-004-1406-4}.
+
+\end{thebibliography}
+}
+
+\end{document}
